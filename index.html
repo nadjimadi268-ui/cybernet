@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سايبر نت — مقهى إنترنت وخدمات إعلام آلي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== TOKENS ===== */
+    :root {
+      --navy:   #0D2137;
+      --blue:   #1A73E8;
+      --sky:    #EAF2FF;
+      --accent: #FF6B2B;
+      --white:  #FFFFFF;
+      --gray50: #F8FAFC;
+      --gray100:#F1F5F9;
+      --gray300:#CBD5E1;
+      --gray500:#64748B;
+      --gray700:#334155;
+      --green:  #16A34A;
+      --radius: 14px;
+      --shadow: 0 4px 24px rgba(13,33,55,.10);
+      --shadow-lg: 0 8px 40px rgba(13,33,55,.15);
+    }
+
+    /* ===== RESET ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--white);
+      color: var(--navy);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ===== UTILITIES ===== */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 1.25rem; }
+    .section { padding: 5rem 0; }
+    .section--gray { background: var(--gray50); }
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--blue);
+      background: var(--sky);
+      padding: .3rem .9rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: .6rem;
+    }
+    .section-sub {
+      color: var(--gray500);
+      font-size: 1.05rem;
+      max-width: 540px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .75rem 1.6rem;
+      border-radius: 999px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: transform .18s, box-shadow .18s, background .18s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: var(--blue);
+      color: var(--white);
+      box-shadow: 0 4px 18px rgba(26,115,232,.35);
+    }
+    .btn-primary:hover { background: #1565C0; box-shadow: 0 6px 24px rgba(26,115,232,.45); }
+    .btn-accent {
+      background: var(--accent);
+      color: var(--white);
+      box-shadow: 0 4px 18px rgba(255,107,43,.35);
+    }
+    .btn-accent:hover { background: #e05a20; }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid rgba(255,255,255,.6);
+    }
+    .btn-outline:hover { background: rgba(255,255,255,.1); }
+    .btn-outline-navy {
+      background: transparent;
+      color: var(--navy);
+      border: 2px solid var(--navy);
+    }
+    .btn-outline-navy:hover { background: var(--navy); color: var(--white); }
+    .badge {
+      display: inline-block;
+      padding: .2rem .7rem;
+      border-radius: 999px;
+      font-size: .78rem;
+      font-weight: 700;
+    }
+    .badge-new { background: #DCFCE7; color: #15803D; }
+    .badge-pop { background: #FEF9C3; color: #854D0E; }
+    .badge-hot { background: #FFE4E6; color: #BE123C; }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--white);
+      border-bottom: 1px solid var(--gray100);
+      box-shadow: 0 2px 12px rgba(0,0,0,.06);
+    }
+    .navbar__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .navbar__logo {
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+    }
+    .navbar__icon {
+      width: 40px; height: 40px;
+      background: var(--navy);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+    }
+    .navbar__name { font-size: 1.2rem; font-weight: 900; color: var(--navy); }
+    .navbar__name span { color: var(--blue); }
+    .navbar__links { display: flex; gap: .25rem; }
+    .navbar__links a {
+      padding: .5rem .9rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: .95rem;
+      color: var(--gray700);
+      transition: background .15s, color .15s;
+    }
+    .navbar__links a:hover, .navbar__links a.active {
+      background: var(--sky);
+      color: var(--blue);
+    }
+    .navbar__cta { display: flex; align-items: center; gap: .5rem; }
+    .burger { display: none; background: none; border: none; cursor: pointer; padding: .4rem; }
+    .burger span {
+      display: block; width: 24px; height: 2.5px;
+      background: var(--navy); border-radius: 2px;
+      transition: transform .25s, opacity .25s;
+      margin: 5px 0;
+    }
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: .25rem;
+      padding: 1rem 1.25rem 1.5rem;
+      background: var(--white);
+      border-top: 1px solid var(--gray100);
+    }
+    .mobile-menu a {
+      padding: .7rem 1rem;
+      border-radius: 10px;
+      font-weight: 600;
+      color: var(--gray700);
+      font-size: 1rem;
+    }
+    .mobile-menu a:hover { background: var(--sky); color: var(--blue); }
+    .mobile-menu.open { display: flex; }
+
+    /* ===== HERO ===== */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #1a3a5c 55%, #1A73E8 100%);
+      padding: 5rem 0 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero__inner { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+    .hero__badge {
+      display: inline-flex; align-items: center; gap: .4rem;
+      background: rgba(255,255,255,.12);
+      color: #93C5FD;
+      border: 1px solid rgba(255,255,255,.2);
+      padding: .35rem 1rem;
+      border-radius: 999px;
+      font-size: .82rem;
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.2;
+      margin-bottom: 1.1rem;
+    }
+    .hero h1 .highlight { color: #60A5FA; }
+    .hero__desc { color: #93C5FD; font-size: 1.1rem; margin-bottom: 2rem; max-width: 440px; }
+    .hero__actions { display: flex; gap: .75rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+    .hero__stats { display: flex; gap: 2rem; }
+    .hero__stat-num { font-size: 1.8rem; font-weight: 900; color: var(--white); }
+    .hero__stat-lbl { font-size: .8rem; color: #93C5FD; }
+    .hero__card {
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.15);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 2rem;
+    }
+    .hero__hours-title {
+      color: #93C5FD;
+      font-size: .85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      margin-bottom: 1.2rem;
+      display: flex; align-items: center; gap: .5rem;
+    }
+    .hours-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: .65rem 0;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      color: var(--white);
+      font-size: .97rem;
+    }
+    .hours-row:last-child { border-bottom: none; }
+    .hours-row .time { color: #60A5FA; font-weight: 700; }
+    .status-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+    .status-open { background: #4ADE80; box-shadow: 0 0 8px #4ADE80; }
+    .status-now {
+      display: flex; align-items: center; gap: .4rem;
+      background: rgba(74,222,128,.15);
+      border: 1px solid rgba(74,222,128,.3);
+      color: #4ADE80;
+      font-size: .82rem; font-weight: 700;
+      padding: .25rem .75rem; border-radius: 999px;
+      margin-top: 1.2rem;
+    }
+
+    /* ===== QUICK ACTIONS ===== */
+    .quick { padding: 2.5rem 0; background: var(--sky); }
+    .quick__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    .quick__item {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1.3rem 1rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: transform .2s, box-shadow .2s;
+      cursor: pointer;
+    }
+    .quick__item:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .quick__icon { font-size: 2.2rem; margin-bottom: .5rem; }
+    .quick__label { font-size: .88rem; font-weight: 700; color: var(--navy); }
+
+    /* ===== SERVICES ===== */
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+    .service-card {
+      background: var(--white);
+      border: 1.5px solid var(--gray100);
+      border-radius: 18px;
+      padding: 2rem 1.5rem;
+      transition: transform .2s, box-shadow .2s, border-color .2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 80px; height: 80px;
+      background: var(--card-color, var(--sky));
+      border-radius: 0 18px 0 80px;
+      opacity: .35;
+    }
+    .service-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); border-color: var(--blue); }
+    .service-card__icon {
+      width: 54px; height: 54px;
+      border-radius: 14px;
+      background: var(--card-color, var(--sky));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.7rem;
+      margin-bottom: 1.1rem;
+    }
+    .service-card__title { font-size: 1.1rem; font-weight: 800; margin-bottom: .5rem; }
+    .service-card__desc { color: var(--gray500); font-size: .93rem; margin-bottom: 1.1rem; }
+    .service-card__list { display: flex; flex-direction: column; gap: .35rem; }
+    .service-card__list li {
+      display: flex; align-items: flex-start; gap: .5rem;
+      font-size: .9rem; color: var(--gray700);
+    }
+    .service-card__list li::before { content: '✓'; color: var(--green); font-weight: 700; flex-shrink: 0; }
+
+    /* ===== UPLOAD / PRINT ===== */
+    .upload-section { background: linear-gradient(135deg, var(--navy) 0%, #1a3a5c 100%); }
+    .upload-section .section-label { background: rgba(255,255,255,.12); color: #93C5FD; }
+    .upload-section .section-title { color: var(--white); }
+    .upload-section .section-sub { color: #93C5FD; }
+    .upload-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+    .upload-steps { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 2rem; }
+    .upload-step {
+      display: flex; gap: 1rem; align-items: flex-start;
+    }
+    .upload-step__num {
+      width: 36px; height: 36px; flex-shrink: 0;
+      background: var(--blue); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .95rem; font-weight: 800; color: var(--white);
+    }
+    .upload-step__title { color: var(--white); font-weight: 700; font-size: 1rem; }
+    .upload-step__desc { color: #93C5FD; font-size: .9rem; }
+    .upload-form {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: var(--shadow-lg);
+    }
+    .upload-form h3 {
+      font-size: 1.2rem; font-weight: 800;
+      color: var(--navy); margin-bottom: 1.5rem;
+      text-align: center;
+    }
+    .form-group { margin-bottom: 1.1rem; }
+    .form-group label {
+      display: block;
+      font-size: .88rem; font-weight: 700;
+      color: var(--gray700); margin-bottom: .4rem;
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: .7rem 1rem;
+      border: 1.5px solid var(--gray300);
+      border-radius: 10px;
+      font-family: 'Cairo', sans-serif;
+      font-size: .95rem;
+      color: var(--navy);
+      background: var(--white);
+      transition: border-color .2s, box-shadow .2s;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(26,115,232,.12);
+    }
+    .form-group textarea { resize: vertical; min-height: 90px; }
+    .drop-zone {
+      border: 2px dashed var(--gray300);
+      border-radius: 12px;
+      padding: 2rem 1rem;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color .2s, background .2s;
+      background: var(--gray50);
+    }
+    .drop-zone:hover, .drop-zone.drag-over {
+      border-color: var(--blue);
+      background: var(--sky);
+    }
+    .drop-zone__icon { font-size: 2.5rem; margin-bottom: .5rem; }
+    .drop-zone__text { color: var(--gray700); font-size: .93rem; font-weight: 600; }
+    .drop-zone__sub { color: var(--gray500); font-size: .82rem; margin-top: .25rem; }
+    #file-list { margin-top: .75rem; display: flex; flex-direction: column; gap: .4rem; }
+    .file-item {
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--sky); border-radius: 8px;
+      padding: .4rem .8rem;
+      font-size: .85rem; color: var(--navy);
+    }
+    .file-item button {
+      background: none; border: none; cursor: pointer;
+      color: #EF4444; font-size: 1rem; line-height: 1;
+    }
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 1.5rem;
+    }
+    .form-success__icon { font-size: 3.5rem; }
+    .form-success__title { font-size: 1.2rem; font-weight: 800; color: var(--green); margin: .5rem 0; }
+    .form-success__sub { color: var(--gray500); font-size: .93rem; }
+
+    /* ===== CONTACT ===== */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 3rem; }
+    .contact-info { display: flex; flex-direction: column; gap: 1.1rem; }
+    .contact-item {
+      display: flex; align-items: flex-start; gap: 1rem;
+      background: var(--white); border: 1.5px solid var(--gray100);
+      border-radius: var(--radius); padding: 1.2rem 1.4rem;
+      box-shadow: var(--shadow);
+    }
+    .contact-item__icon {
+      width: 46px; height: 46px; flex-shrink: 0;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+    }
+    .contact-item__label { font-size: .8rem; font-weight: 700; color: var(--gray500); text-transform: uppercase; letter-spacing: .08em; }
+    .contact-item__value { font-size: 1.05rem; font-weight: 700; color: var(--navy); }
+    .social-links { display: flex; gap: .75rem; margin-top: .5rem; flex-wrap: wrap; }
+    .social-btn {
+      display: inline-flex; align-items: center; gap: .45rem;
+      padding: .6rem 1.2rem; border-radius: 999px;
+      font-size: .9rem; font-weight: 700;
+      transition: transform .18s;
+    }
+    .social-btn:hover { transform: translateY(-2px); }
+    .social-fb { background: #1877F2; color: var(--white); }
+    .social-ig { background: linear-gradient(135deg, #E1306C, #833AB4); color: var(--white); }
+    .social-wa { background: #25D366; color: var(--white); }
+    .map-placeholder {
+      background: var(--gray100);
+      border-radius: 18px;
+      overflow: hidden;
+      height: 100%;
+      min-height: 340px;
+      position: relative;
+    }
+    .map-placeholder iframe { width: 100%; height: 100%; border: 0; min-height: 340px; }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: var(--navy);
+      padding: 3rem 0 1.5rem;
+    }
+    .footer__inner {
+      display: grid; grid-template-columns: 2fr 1fr 1fr;
+      gap: 3rem; margin-bottom: 2.5rem;
+    }
+    .footer__logo { display: flex; align-items: center; gap: .7rem; margin-bottom: .8rem; }
+    .footer__logo-icon {
+      width: 38px; height: 38px; background: var(--blue);
+      border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+    }
+    .footer__logo-name { font-size: 1.15rem; font-weight: 900; color: var(--white); }
+    .footer__desc { color: #64748B; font-size: .9rem; max-width: 260px; line-height: 1.7; }
+    .footer__col-title { color: var(--white); font-weight: 800; font-size: 1rem; margin-bottom: 1rem; }
+    .footer__col ul { display: flex; flex-direction: column; gap: .6rem; }
+    .footer__col ul a { color: #64748B; font-size: .9rem; transition: color .15s; }
+    .footer__col ul a:hover { color: #60A5FA; }
+    .footer__bottom {
+      border-top: 1px solid rgba(255,255,255,.08);
+      padding-top: 1.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: .5rem;
+    }
+    .footer__bottom p { color: #475569; font-size: .85rem; }
+
+    /* ===== FLOATING WHATSAPP ===== */
+    .wa-float {
+      position: fixed; bottom: 1.5rem; left: 1.5rem;
+      width: 54px; height: 54px;
+      background: #25D366; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; color: var(--white);
+      box-shadow: 0 4px 20px rgba(37,211,102,.5);
+      z-index: 200;
+      transition: transform .2s;
+      cursor: pointer;
+    }
+    .wa-float:hover { transform: scale(1.1); }
+
+    /* ===== SCROLL-TO-TOP ===== */
+    .scroll-top {
+      position: fixed; bottom: 1.5rem; right: 1.5rem;
+      width: 46px; height: 46px;
+      background: var(--navy); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; color: var(--white);
+      box-shadow: var(--shadow);
+      z-index: 200; cursor: pointer;
+      opacity: 0; pointer-events: none;
+      transition: opacity .3s, transform .2s;
+    }
+    .scroll-top.visible { opacity: 1; pointer-events: all; }
+    .scroll-top:hover { transform: translateY(-3px); }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .anim { animation: fadeInUp .55s ease both; }
+    .anim-d1 { animation-delay: .1s; }
+    .anim-d2 { animation-delay: .2s; }
+    .anim-d3 { animation-delay: .3s; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .hero__inner { grid-template-columns: 1fr; }
+      .hero__card { margin-top: 0; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .upload-inner { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .quick__grid { grid-template-columns: repeat(2, 1fr); }
+      .footer__inner { grid-template-columns: 1fr 1fr; }
+    }
+    /* ===== WHATSAPP MODAL ===== */
+    .wa-modal-overlay {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,.55);
+      backdrop-filter: blur(4px);
+      z-index: 500;
+      align-items: center; justify-content: center;
+      padding: 1.25rem;
+    }
+    .wa-modal-overlay.open { display: flex; }
+    .wa-modal {
+      background: var(--white);
+      border-radius: 22px;
+      padding: 2.2rem 2rem;
+      max-width: 420px; width: 100%;
+      box-shadow: 0 20px 60px rgba(0,0,0,.25);
+      text-align: center;
+      animation: fadeInUp .3s ease both;
+    }
+    .wa-modal__icon { font-size: 3.5rem; margin-bottom: .75rem; }
+    .wa-modal__title { font-size: 1.3rem; font-weight: 900; color: var(--navy); margin-bottom: .5rem; }
+    .wa-modal__body { color: var(--gray700); font-size: .97rem; margin-bottom: 1.5rem; line-height: 1.8; }
+    .wa-modal__body strong { color: var(--accent); }
+    .wa-modal__preview {
+      background: #ECFDF5;
+      border: 1.5px solid #BBF7D0;
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+      text-align: right;
+      font-size: .88rem;
+      color: var(--navy);
+      margin-bottom: 1.5rem;
+      white-space: pre-wrap;
+      line-height: 1.8;
+      max-height: 180px;
+      overflow-y: auto;
+    }
+    .wa-modal__actions { display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; }
+    .wa-modal__actions .btn { flex: 1; justify-content: center; min-width: 130px; }
+
+    @media (max-width: 600px) {
+      .navbar__links { display: none; }
+      .navbar__cta .btn { display: none; }
+      .burger { display: block; }
+      .hero { padding: 3rem 0 2.5rem; }
+      .hero__stats { flex-wrap: wrap; gap: 1rem; }
+      .services-grid { grid-template-columns: 1fr; }
+      .quick__grid { grid-template-columns: repeat(2, 1fr); }
+      .footer__inner { grid-template-columns: 1fr; gap: 2rem; }
+      .section { padding: 3.5rem 0; }
+      .hero__actions { flex-direction: column; }
+      .hero__actions .btn { justify-content: center; }
+      .social-links { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+  <div class="container navbar__inner">
+    <a href="#accueil" class="navbar__logo">
+      <div class="navbar__icon">💻</div>
+      <span class="navbar__name">سايبر<span>نت</span></span>
+    </a>
+    <div class="navbar__links">
+      <a href="#accueil" class="active">الرئيسية</a>
+      <a href="#services">الخدمات</a>
+      <a href="#impression">إرسال ملف</a>
+      <a href="#contact">اتصل بنا</a>
+    </div>
+    <div class="navbar__cta">
+      <a href="#impression" class="btn btn-primary" style="font-size:.9rem;padding:.55rem 1.2rem;">🖨️ أرسل ملفك</a>
+      <button class="burger" id="burger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#accueil" onclick="closeMenu()">🏠 الرئيسية</a>
+    <a href="#services" onclick="closeMenu()">🛠️ الخدمات</a>
+    <a href="#impression" onclick="closeMenu()">🖨️ إرسال ملف للطباعة</a>
+    <a href="#contact" onclick="closeMenu()">📞 اتصل بنا</a>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section id="accueil" class="hero">
+  <div class="container hero__inner">
+    <div>
+      <div class="hero__badge anim">📍 وسط المدينة — البويرة</div>
+      <h1 class="anim anim-d1">
+        مقهى إنترنت<br/>
+        وخدمات<br/>
+        <span class="highlight">إعلام آلي</span>
+      </h1>
+      <p class="hero__desc anim anim-d2">
+        طباعة · تسجيلات إلكترونية · صيانة · إنترنت<br/>
+        كل الخدمات في مكان واحد، لك ولعائلتك.
+      </p>
+      <div class="hero__actions anim anim-d3">
+        <a href="#impression" class="btn btn-accent">🖨️ أرسل ملفك للطباعة</a>
+        <a href="#services" class="btn btn-outline">🛠️ كل الخدمات</a>
+      </div>
+      <div class="hero__stats anim">
+        <div>
+          <div class="hero__stat-num">+10</div>
+          <div class="hero__stat-lbl">سنوات خبرة</div>
+        </div>
+        <div>
+          <div class="hero__stat-num">24/7</div>
+          <div class="hero__stat-lbl">دعم العملاء</div>
+        </div>
+        <div>
+          <div class="hero__stat-num">+5000</div>
+          <div class="hero__stat-lbl">زبون راضٍ</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__card anim">
+      <div class="hero__hours-title">🕐 أوقات العمل</div>
+      <div class="hours-row">
+        <span>الأحد — الخميس</span>
+        <span class="time">08:00 - 22:00</span>
+      </div>
+      <div class="hours-row">
+        <span>الجمعة</span>
+        <span class="time">14:00 - 22:00</span>
+      </div>
+      <div class="hours-row">
+        <span>السبت</span>
+        <span class="time">09:00 - 23:00</span>
+      </div>
+      <div class="status-now">
+        <span class="status-dot status-open"></span>
+        المحل مفتوح الآن — أهلاً بك!
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== QUICK ACTIONS ===== -->
+<section class="quick">
+  <div class="container">
+    <div class="quick__grid">
+      <div class="quick__item" onclick="scrollTo('#impression')">
+        <div class="quick__icon">📄</div>
+        <div class="quick__label">أرسل ملف للطباعة</div>
+      </div>
+      <div class="quick__item" onclick="scrollTo('#services')">
+        <div class="quick__icon">📝</div>
+        <div class="quick__label">تسجيل إلكتروني</div>
+      </div>
+      <div class="quick__item" onclick="scrollTo('#contact')">
+        <div class="quick__icon">📞</div>
+        <div class="quick__label">اتصل بنا</div>
+      </div>
+      <div class="quick__item" onclick="scrollTo('#services')">
+        <div class="quick__icon">🔧</div>
+        <div class="quick__label">صيانة الأجهزة</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section id="services" class="section">
+  <div class="container">
+    <div class="section-label">🛠️ ما نقدمه</div>
+    <h2 class="section-title">كل الخدمات التي تحتاجها</h2>
+    <p class="section-sub">من الطباعة البسيطة إلى التسجيل في المنح الجامعية — خبراؤنا في خدمتك.</p>
+
+    <div class="services-grid">
+
+      <!-- Internet -->
+      <div class="service-card" style="--card-color: #DBEAFE;">
+        <div class="service-card__icon">🌐</div>
+        <div class="service-card__title">إنترنت وتصفح</div>
+        <div class="service-card__desc">اتصال سريع وآمن من أجهزة حديثة.</div>
+        <ul class="service-card__list">
+          <li>تصفح المواقع والبريد الإلكتروني</li>
+          <li>تحميل الملفات والبرامج</li>
+          <li>طباعة إشعارات ووثائق</li>
+          <li>مساعدة في البحث عبر الإنترنت</li>
+        </ul>
+      </div>
+
+      <!-- Inscriptions -->
+      <div class="service-card" style="--card-color: #D1FAE5;">
+        <span style="position:absolute;top:.8rem;left:.8rem;" class="badge badge-hot">الأكثر طلباً</span>
+        <div class="service-card__icon">📋</div>
+        <div class="service-card__title">التسجيلات الإلكترونية</div>
+        <div class="service-card__desc">نوجهك ونملأ الاستمارات بدلاً عنك بدون تعقيد.</div>
+        <ul class="service-card__list">
+          <li>توجيه جامعي (Onou / Progres)</li>
+          <li>منحة البطالة (ANEM)</li>
+          <li>مسابقات التوظيف والوظيف العمومي</li>
+          <li>تسجيل AADL / عدل</li>
+          <li>طلبات تأشيرة الفيزا</li>
+        </ul>
+      </div>
+
+      <!-- Impression -->
+      <div class="service-card" style="--card-color: #FEF3C7;">
+        <span style="position:absolute;top:.8rem;left:.8rem;" class="badge badge-new">سريع</span>
+        <div class="service-card__icon">🖨️</div>
+        <div class="service-card__title">طباعة ونسخ وسكانير</div>
+        <div class="service-card__desc">طباعة A4/A3 ملونة أو سوداء، نسخ، وسكانير.</div>
+        <ul class="service-card__list">
+          <li>طباعة ألوان وأبيض وأسود</li>
+          <li>فوتوكوبي (نسخ الوثائق)</li>
+          <li>سكانير وإرسال بالإيميل</li>
+          <li>تجليد البحوث والمذكرات</li>
+          <li>إعداد CV وملفات Word/Excel</li>
+        </ul>
+      </div>
+
+      <!-- Maintenance -->
+      <div class="service-card" style="--card-color: #FFE4E6;">
+        <div class="service-card__icon">🔧</div>
+        <div class="service-card__title">صيانة كمبيوتر وهاتف</div>
+        <div class="service-card__desc">إصلاح الأجهزة وتثبيت البرامج في أقل وقت.</div>
+        <ul class="service-card__list">
+          <li>تركيب Windows 10 / 11</li>
+          <li>تثبيت الألعاب والبرامج</li>
+          <li>إزالة الفيروسات والبطء</li>
+          <li>تصليح الهواتف الذكية</li>
+          <li>نسخ البيانات واسترجاعها</li>
+        </ul>
+      </div>
+
+      <!-- Accessoires -->
+      <div class="service-card" style="--card-color: #F3E8FF;">
+        <div class="service-card__icon">🛒</div>
+        <div class="service-card__title">مستلزمات إعلام آلي</div>
+        <div class="service-card__desc">كل ما تحتاجه في مكان واحد.</div>
+        <ul class="service-card__list">
+          <li>فلاش ديسك وكروت ذاكرة</li>
+          <li>أوراق A4 وأحبار الطابعة</li>
+          <li>كابلات USB / HDMI</li>
+          <li>ماوس وكيبورد</li>
+          <li>حقائب وحماية اللاب توب</li>
+        </ul>
+      </div>
+
+      <!-- Formation -->
+      <div class="service-card" style="--card-color: #ECFDF5;">
+        <span style="position:absolute;top:.8rem;left:.8rem;" class="badge badge-pop">جديد</span>
+        <div class="service-card__icon">🎓</div>
+        <div class="service-card__title">تعليم وتكوين</div>
+        <div class="service-card__desc">دروس فردية لإتقان الكمبيوتر والإنترنت.</div>
+        <ul class="service-card__list">
+          <li>دروس Word / Excel / PowerPoint</li>
+          <li>تعلم الكمبيوتر من الصفر</li>
+          <li>تعلم التصفح الآمن</li>
+          <li>مساعدة الطلاب في البحوث</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== UPLOAD / PRINT ===== -->
+<section id="impression" class="section upload-section">
+  <div class="container">
+    <div class="upload-inner">
+      <div>
+        <div class="section-label">📤 خدمة مميزة</div>
+        <h2 class="section-title">أرسل ملفك وانتظر دورك من البيت</h2>
+        <p class="section-sub">لا مزيد من الانتظار. ارفع ملفك الآن وستجده جاهزاً ومطبوعاً عند وصولك.</p>
+        <div class="upload-steps">
+          <div class="upload-step">
+            <div class="upload-step__num">1</div>
+            <div>
+              <div class="upload-step__title">ارفع الملف</div>
+              <div class="upload-step__desc">PDF أو صورة JPG/PNG — حجم أقصى 20 ميغا</div>
+            </div>
+          </div>
+          <div class="upload-step">
+            <div class="upload-step__num">2</div>
+            <div>
+              <div class="upload-step__title">أكتب تعليماتك</div>
+              <div class="upload-step__desc">مثال: "اطبع 3 نسخ ملونة ورقة A4 كل وجهين"</div>
+            </div>
+          </div>
+          <div class="upload-step">
+            <div class="upload-step__num">3</div>
+            <div>
+              <div class="upload-step__title">تعال وخذ طلبيتك</div>
+              <div class="upload-step__desc">ستجد ملفك جاهزاً ومطبوعاً عند وصولك</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FORM -->
+      <div>
+        <div class="upload-form" id="uploadForm">
+          <h3>📁 أرسل طلبك عبر واتساب</h3>
+
+          <!-- الاسم -->
+          <div class="form-group">
+            <label>الاسم الكامل *</label>
+            <input type="text" id="clientName" placeholder="مثال: أحمد بن علي" />
+          </div>
+
+          <!-- رقم الهاتف -->
+          <div class="form-group">
+            <label>رقم هاتفك *</label>
+            <input type="tel" id="clientPhone" placeholder="05XXXXXXXX" dir="ltr" />
+          </div>
+
+          <!-- نوع الخدمة -->
+          <div class="form-group">
+            <label>نوع الخدمة المطلوبة *</label>
+            <select id="serviceType">
+              <option value="">— اختر الخدمة —</option>
+              <option value="🖨️ طباعة ملفات">🖨️ طباعة ملفات</option>
+              <option value="📋 تسجيل إلكتروني">📋 تسجيل إلكتروني (جامعي / ANEM / AADL...)</option>
+              <option value="📚 بحث جامعي / مذكرة">📚 بحث جامعي أو مذكرة</option>
+              <option value="🔧 صيانة كمبيوتر أو هاتف">🔧 صيانة كمبيوتر أو هاتف</option>
+              <option value="🌐 مساعدة إنترنت">🌐 مساعدة إنترنت أو بريد إلكتروني</option>
+              <option value="📄 نسخ وثائق (فوتوكوبي)">📄 نسخ وثائق (فوتوكوبي)</option>
+              <option value="🛒 شراء مستلزمات">🛒 شراء مستلزمات إعلام آلي</option>
+              <option value="❓ خدمة أخرى">❓ خدمة أخرى</option>
+            </select>
+          </div>
+
+          <!-- خيارات الطباعة (تظهر فقط عند اختيار الطباعة) -->
+          <div id="printOptions" style="display:none;">
+            <div class="form-group">
+              <label>نوع الطباعة</label>
+              <select id="printType">
+                <option value="">اختر...</option>
+                <option>أبيض وأسود — A4</option>
+                <option>ألوان — A4</option>
+                <option>أبيض وأسود — A3</option>
+                <option>ألوان — A3</option>
+                <option>نسخ (فوتوكوبي)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>عدد النسخ</label>
+              <input type="number" id="copies" min="1" max="200" value="1" />
+            </div>
+          </div>
+
+          <!-- ملاحظات -->
+          <div class="form-group">
+            <label>ملاحظات وتفاصيل الطلب *</label>
+            <textarea id="notes" placeholder="مثال: اطبعلي الملف 3 نسخ أسود وأبيض وجه وظهر، مع غلاف ملون..."></textarea>
+          </div>
+
+          <!-- رفع الملف -->
+          <div class="form-group">
+            <label>ارفع الملف (اختياري — PDF أو صورة)</label>
+            <div class="drop-zone" id="dropZone" onclick="document.getElementById('fileInput').click()">
+              <div class="drop-zone__icon">📂</div>
+              <div class="drop-zone__text">اسحب الملف هنا أو انقر للاختيار</div>
+              <div class="drop-zone__sub">PDF / JPG / PNG — حد أقصى 20 ميغا</div>
+            </div>
+            <input type="file" id="fileInput" accept=".pdf,.jpg,.jpeg,.png" multiple style="display:none" />
+            <div id="file-list"></div>
+          </div>
+
+          <!-- زر واتساب -->
+          <button class="btn" id="waBtn" style="width:100%;justify-content:center;font-size:1.05rem;padding:.9rem;background:#25D366;color:#fff;box-shadow:0 4px 18px rgba(37,211,102,.4);" onclick="sendToWhatsApp()">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            إرسال الطلب عبر واتساب
+          </button>
+          <p style="text-align:center;color:var(--gray500);font-size:.82rem;margin-top:.6rem;">سيُفتح واتساب تلقائياً برسالة جاهزة</p>
+        </div>
+
+        <div class="upload-form form-success" id="formSuccess">
+          <div class="form-success__icon">✅</div>
+          <div class="form-success__title">تم تجهيز رسالتك!</div>
+          <div class="form-success__sub">
+            واتساب سيُفتح تلقائياً.<br/>
+            <strong>تذكّر: أرفق ملفك يدوياً في دردشة الواتساب.</strong>
+          </div>
+          <button class="btn btn-outline-navy" style="margin-top:1.5rem;" onclick="resetForm()">إرسال طلب آخر</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact" class="section section--gray">
+  <div class="container">
+    <div class="section-label">📞 تواصل معنا</div>
+    <h2 class="section-title">اتصل بنا أو زرنا</h2>
+    <p class="section-sub">نحن هنا لمساعدتك — عبر الهاتف أو الفيسبوك أو مباشرةً في المحل.</p>
+
+    <div class="contact-grid">
+      <div class="contact-info">
+
+        <div class="contact-item">
+          <div class="contact-item__icon" style="background:#DBEAFE;">📞</div>
+          <div>
+            <div class="contact-item__label">رقم الهاتف</div>
+            <div class="contact-item__value">
+              <a href="tel:+213557808303">+213557808303</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-item__icon" style="background:#ECFDF5;">📍</div>
+          <div>
+            <div class="contact-item__label">العنوان</div>
+            <div class="contact-item__value">وسط البويرة، الجزائر</div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-item__icon" style="background:#FEF3C7;">🕐</div>
+          <div>
+            <div class="contact-item__label">أوقات العمل</div>
+            <div class="contact-item__value">الأحد–الخميس: 08:00–22:00</div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-item__icon" style="background:#F3E8FF;">💬</div>
+          <div>
+            <div class="contact-item__label">تابعنا على</div>
+            <div class="social-links">
+              <a href="#" class="social-btn social-fb">📘 فيسبوك</a>
+              <a href="#" class="social-btn social-ig">📸 إنستغرام</a>
+              <a href="https://wa.me/213557808303" class="social-btn social-wa">💬 واتساب</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="map-placeholder">
+        <!-- Replace src with real Google Maps embed URL -->
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d25683.78!2d2.8277!3d36.4700!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x128fb2b96a903ad1%3A0x9fcd7c2c40e83c4e!2sBl%C3%ADda!5e0!3m2!1sfr!2sdz!4v1700000000000"
+          allowfullscreen="" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__inner">
+      <div>
+        <div class="footer__logo">
+          <div class="footer__logo-icon">💻</div>
+          <span class="footer__logo-name">سايبرنت</span>
+        </div>
+        <p class="footer__desc">مقهى إنترنت وخدمات إعلام آلي في قلب البويرة. خدمة موثوقة منذ أكثر من 10 سنوات.</p>
+      </div>
+      <div class="footer__col">
+        <div class="footer__col-title">روابط سريعة</div>
+        <ul>
+          <li><a href="#accueil">الرئيسية</a></li>
+          <li><a href="#services">الخدمات</a></li>
+          <li><a href="#impression">إرسال ملف</a></li>
+          <li><a href="#contact">اتصل بنا</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <div class="footer__col-title">أهم الخدمات</div>
+        <ul>
+          <li><a href="#services">طباعة ونسخ</a></li>
+          <li><a href="#services">تسجيلات إلكترونية</a></li>
+          <li><a href="#services">صيانة الأجهزة</a></li>
+          <li><a href="#services">إنترنت وتصفح</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2025 سايبرنت — جميع الحقوق محفوظة</p>
+      <p>🇩🇿 صُنع بفخر في الجزائر</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== WHATSAPP MODAL ===== -->
+<div class="wa-modal-overlay" id="waModal">
+  <div class="wa-modal">
+    <div class="wa-modal__icon">💬</div>
+    <div class="wa-modal__title">طلبك جاهز للإرسال!</div>
+    <div class="wa-modal__body">
+      هذه معاينة رسالتك التي ستُرسل إلى المحل.<br/>
+      <strong>⚠️ لا تنسَ: أرفق ملفك يدوياً بعد فتح الواتساب.</strong>
+    </div>
+    <div class="wa-modal__preview" id="msgPreview"></div>
+    <div class="wa-modal__actions">
+      <button class="btn btn-outline-navy" onclick="closeModal()">تعديل</button>
+      <button class="btn" style="background:#25D366;color:#fff;box-shadow:0 4px 14px rgba(37,211,102,.4);" onclick="confirmSend()">
+        ✅ إرسال الآن
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FLOATING BUTTONS ===== -->
+<a href="https://wa.me/  const SHOP_WHATSAPP = '213557808303';
+" class="wa-float" title="واتساب">💬</a>
+<div class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆️</div>
+
+<!-- ===== JS ===== -->
+<script>
+  // ============================================================
+  //  ⚙️  ضع رقم هاتف المحل هنا بالصيغة الدولية (بدون + أو 00)
+  //  مثال: 213XXXXXXXXX  → رقم جزائري
+  // ============================================================
+  const SHOP_WHATSAPP = '213557808303';
+
+  // ---- NAVBAR ----
+  const burger = document.getElementById('burger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+  function closeMenu() { mobileMenu.classList.remove('open'); }
+
+  // ---- ACTIVE LINK ----
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.navbar__links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 80) current = s.id; });
+    navLinks.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+    document.getElementById('scrollTop').classList.toggle('visible', window.scrollY > 400);
+  });
+
+  // ---- SCROLL HELPER ----
+  function scrollTo(id) { document.querySelector(id).scrollIntoView({behavior:'smooth'}); }
+
+  // ---- SHOW/HIDE PRINT OPTIONS ----
+  document.getElementById('serviceType').addEventListener('change', function() {
+    const isPrint = this.value.includes('طباعة') || this.value.includes('نسخ');
+    document.getElementById('printOptions').style.display = isPrint ? 'block' : 'none';
+  });
+
+  // ---- FILE DROP ----
+  const dropZone = document.getElementById('dropZone');
+  const fileInput = document.getElementById('fileInput');
+  const fileList  = document.getElementById('file-list');
+  let files = [];
+
+  dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('drag-over'); });
+  dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+  dropZone.addEventListener('drop', e => {
+    e.preventDefault(); dropZone.classList.remove('drag-over');
+    addFiles([...e.dataTransfer.files]);
+  });
+  fileInput.addEventListener('change', () => addFiles([...fileInput.files]));
+
+  function addFiles(newFiles) {
+    newFiles.forEach(f => { if (!files.find(x => x.name === f.name)) files.push(f); });
+    renderFiles();
+  }
+  function renderFiles() {
+    fileList.innerHTML = '';
+    files.forEach((f, i) => {
+      const el = document.createElement('div');
+      el.className = 'file-item';
+      el.innerHTML = `<span>📄 ${f.name} <small>(${(f.size/1024).toFixed(0)} كيلوبايت)</small></span><button onclick="removeFile(${i})">✕</button>`;
+      fileList.appendChild(el);
+    });
+  }
+  function removeFile(i) { files.splice(i, 1); renderFiles(); }
+
+  // ---- BUILD WHATSAPP MESSAGE ----
+  function buildMessage() {
+    const name        = document.getElementById('clientName').value.trim();
+    const phone       = document.getElementById('clientPhone').value.trim();
+    const serviceType = document.getElementById('serviceType').value;
+    const printType   = document.getElementById('printType')?.value || '';
+    const copies      = document.getElementById('copies')?.value || '1';
+    const notes       = document.getElementById('notes').value.trim();
+    const now         = new Date();
+    const timeStr     = now.toLocaleString('ar-DZ', { dateStyle:'short', timeStyle:'short' });
+
+    let msg = '';
+    msg += `🏪 *طلب جديد — سايبرنت*\n`;
+    msg += `━━━━━━━━━━━━━━━━━━━━\n`;
+    msg += `👤 *الاسم:* ${name}\n`;
+    msg += `📞 *الهاتف:* ${phone}\n`;
+    msg += `🛠️ *الخدمة:* ${serviceType}\n`;
+
+    if (printType) {
+      msg += `🖨️ *نوع الطباعة:* ${printType}\n`;
+      msg += `🔢 *عدد النسخ:* ${copies}\n`;
+    }
+
+    if (notes) {
+      msg += `📝 *الملاحظات:*\n${notes}\n`;
+    }
+
+    if (files.length > 0) {
+      msg += `📎 *الملفات المرفوعة:*\n`;
+      files.forEach(f => { msg += `   • ${f.name} (${(f.size/1024).toFixed(0)} KB)\n`; });
+      msg += `⚠️ _يرجى إرسال الملف مرفقاً في هذه المحادثة_\n`;
+    }
+
+    msg += `━━━━━━━━━━━━━━━━━━━━\n`;
+    msg += `🕐 ${timeStr}`;
+
+    return msg;
+  }
+
+  // ---- VALIDATE FORM ----
+  function validateForm() {
+    const name    = document.getElementById('clientName').value.trim();
+    const phone   = document.getElementById('clientPhone').value.trim();
+    const service = document.getElementById('serviceType').value;
+    const notes   = document.getElementById('notes').value.trim();
+
+    if (!name)    { shakeField('clientName',  'الرجاء كتابة اسمك الكامل.');  return false; }
+    if (!phone)   { shakeField('clientPhone', 'الرجاء كتابة رقم هاتفك.');    return false; }
+    if (!service) { shakeField('serviceType', 'الرجاء اختيار نوع الخدمة.');  return false; }
+    if (!notes)   { shakeField('notes',       'الرجاء كتابة تفاصيل طلبك.');  return false; }
+    return true;
+  }
+
+  function shakeField(id, msg) {
+    const el = document.getElementById(id);
+    el.style.borderColor = '#EF4444';
+    el.style.boxShadow   = '0 0 0 3px rgba(239,68,68,.18)';
+    el.focus();
+    setTimeout(() => { el.style.borderColor = ''; el.style.boxShadow = ''; }, 2500);
+    // small toast
+    showToast('⚠️ ' + msg);
+  }
+
+  function showToast(text) {
+    let t = document.getElementById('toastMsg');
+    if (!t) {
+      t = document.createElement('div');
+      t.id = 'toastMsg';
+      t.style.cssText = `position:fixed;bottom:5rem;left:50%;transform:translateX(-50%);
+        background:#1e293b;color:#fff;padding:.6rem 1.4rem;border-radius:999px;
+        font-size:.9rem;font-family:'Cairo',sans-serif;z-index:600;
+        box-shadow:0 4px 20px rgba(0,0,0,.3);transition:opacity .3s;`;
+      document.body.appendChild(t);
+    }
+    t.textContent = text;
+    t.style.opacity = '1';
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => { t.style.opacity = '0'; }, 3000);
+  }
+
+  // ---- OPEN MODAL ----
+  function sendToWhatsApp() {
+    if (!validateForm()) return;
+    const msg = buildMessage();
+    document.getElementById('msgPreview').textContent = msg;
+    document.getElementById('waModal').classList.add('open');
+  }
+
+  // ---- CLOSE MODAL ----
+  function closeModal() {
+    document.getElementById('waModal').classList.remove('open');
+  }
+  // Close on overlay click
+  document.getElementById('waModal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+
+  // ---- CONFIRM SEND → OPEN WHATSAPP ----
+  function confirmSend() {
+    const msg = buildMessage();
+    const encoded = encodeURIComponent(msg);
+
+    // Detect mobile vs desktop
+    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    const url = isMobile
+      ? `whatsapp://send?phone=${SHOP_WHATSAPP}&text=${encoded}`
+      : `https://web.whatsapp.com/send?phone=${SHOP_WHATSAPP}&text=${encoded}`;
+
+    closeModal();
+
+    // Show success state
+    document.getElementById('uploadForm').style.display = 'none';
+    document.getElementById('formSuccess').style.display = 'block';
+
+    // Open WhatsApp after short delay (let animation play)
+    setTimeout(() => { window.open(url, '_blank'); }, 400);
+  }
+
+  // ---- RESET FORM ----
+  function resetForm() {
+    document.getElementById('uploadForm').style.display = 'block';
+    document.getElementById('formSuccess').style.display = 'none';
+    document.getElementById('clientName').value  = '';
+    document.getElementById('clientPhone').value = '';
+    document.getElementById('serviceType').value = '';
+    document.getElementById('notes').value       = '';
+    document.getElementById('printOptions').style.display = 'none';
+    if (document.getElementById('copies'))    document.getElementById('copies').value = 1;
+    if (document.getElementById('printType')) document.getElementById('printType').value = '';
+    files = []; renderFiles();
+  }
+
+  // ---- HOURS STATUS ----
+  (function() {
+    const now = new Date();
+    const day = now.getDay();
+    const h   = now.getHours() + now.getMinutes() / 60;
+    let open  = false;
+    if      (day === 5) open = h >= 14 && h < 22;
+    else if (day === 6) open = h >=  9 && h < 23;
+    else                open = h >=  8 && h < 22;
+    const dot       = document.querySelector('.status-dot');
+    const statusNow = document.querySelector('.status-now');
+    if (!open) {
+      dot.classList.remove('status-open');
+      dot.style.background  = '#EF4444';
+      dot.style.boxShadow   = '0 0 8px #EF4444';
+      statusNow.style.background   = 'rgba(239,68,68,.15)';
+      statusNow.style.borderColor  = 'rgba(239,68,68,.3)';
+      statusNow.style.color        = '#FCA5A5';
+      statusNow.childNodes[1].textContent = ' المحل مغلق حالياً';
+    }
+  })();
+</script>
+</body>
+</html>
